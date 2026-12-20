@@ -252,13 +252,3 @@ The following paths are relative to `$work/results/` when using the Bash scripts
 | `editing_effi_base_reads_level/GROUP_ID_AG_counts.xlsx` | Summary gives both efficiencies. Individual_Reads lists read identifiers, counts, patterns and status. Editing_Distribution counts status categories. |
 
 In step 09, the summary's unedited count requires five A calls. The distribution labels any read with no G as unedited, including reads with other bases. These counts can therefore differ.
-
-## Limitations and data availability
-
-* **Raw reads.** The original paired-end FASTQs were unavailable for independent end-to-end validation. Independent checks began with archived merged FASTQs. Merged reads alone cannot establish the fraction of failed merges or the effects of overlap correction on individual calls.
-* **Grouping.** Step 06 recognises controls first, then blast, tube, MOI and clone labels. Unmatched names retain the library prefix. Step 07 uses blast, tube, MOI and clone labels without a separate control rule and pools unmatched names as `unknown`. Check the Condition column in both analyses. Pooled percentages weight libraries by depth. Filenames alone do not establish biological replication.
-* **Overlapping collections.** The original collections contain 62 and 42 library entries, including nine shared libraries. Analyse each collection separately to reproduce its tables. Count each of the 95 unique libraries once in any combined summary.
-* **Undefined estimates.** In steps 06 and 07, a zero denominator can produce a displayed zero. Treat these rates as missing. In step 09, if complete reads exist but none of their calls is A or G, only the A/G efficiency is unavailable. A measured zero with a positive denominator remains `0.00%`.
-* **Interpretation.** The scripts assume usable sequence and qualities. The MAPQ lower bound admits 255, which denotes unavailable mapping quality. No duplicate removal or molecule-level correction is applied. G frequencies describe observed substitutions in retained reads.
-* **Testing.** After the technical corrections, the scripts were reviewed and checked for syntax, but not rerun end to end on new sequencing data. The analytical code paths are those used for the manuscript.
-* **Access.** This repository distributes scripts and documentation. Sequencing reads, alignments, the reference FASTA, identifiers and original output tables require separate authorisation. Keep regenerated outputs private, particularly worksheets containing read identifiers.
