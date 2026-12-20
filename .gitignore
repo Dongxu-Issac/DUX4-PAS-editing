@@ -1,0 +1,44 @@
+# macOS and Python
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+
+# Sequencing reads and alignments
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sam
+*.bam
+*.bai
+*.cram
+*.crai
+*.csi
+
+# Local references and indexes
+DUX4_PAS_seq/
+references/
+*.fa
+*.fa.*
+*.fasta
+*.fasta.*
+*.fna
+*.fna.*
+*.dict
+
+# Analysis inputs and generated results
+01_raw_data/
+02_qc_raw_out/
+03_fastp_merge_data/
+04_qc_fastp_merge_out/
+05_qc_fastqc_merge_out/
+06_alignment_merged/
+07_alignment_merged_filter/
+results/
+selected/
+*.log
+*.tsv
+*.xlsx
+*.pdf
+*.png
